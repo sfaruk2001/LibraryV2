@@ -39,6 +39,30 @@ submitButton.addEventListener('click', (e) => {
 
 });
 
+class Book {
+
+    constructor(author, title, pages, read) {
+        this.author = author;
+        this.title = title;
+        this.pages = pages;
+        this.read = read;
+        this.uid = crypto.randomUUID();
+    }
+
+    info() {
+        return title + ' by ' + author + ', ' + pages + ' pages, ' + read;
+    }
+
+    toggleReadStatus() {
+        if (this.read === "Complete") {
+            this.read = "Incomplete"
+        } else {
+            this.read = "Complete"
+        }
+    }
+}
+
+/** 
 function Book(author, title, pages, read) {
     if (!new.target) {
         throw Error("You must use the 'new' operator to call the constructor");
@@ -62,6 +86,7 @@ Book.prototype.toggleReadStatus = function () {
         this.read = "Complete"
     }
 }
+*/
 
 function addBookToLibrary(author, title, pages, read) {
     let book = new Book(author, title, pages, read);
